@@ -48,7 +48,7 @@ with open(sys.argv[1], encoding="utf-8") as fh:
 data.pop("pandoc-api-version", None)
 
 with open(sys.argv[2], "w", encoding="utf-8") as fh:
-    json.dump(data, fh, indent=4, ensure_ascii=False)
+    json.dump(data, fh, indent=4, sort_keys=True, ensure_ascii=False)
     fh.write("\n")
 PY
 }
