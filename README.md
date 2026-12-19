@@ -24,6 +24,13 @@ To check that your TeX installation can render the default template, run
 `md2pdf -- note.md` on a Markdown file. If BasicTeX reports a missing
 LaTeX package, install it with TeX Live Manager and try again.
 
+### Tested Python version
+
+On Linux, md2pdf 0.2.6 was tested with Python 3.15.3 and
+`pandoc-include` 1.4.4. The checks covered PDF rendering with all six
+bundled templates and temporary link creation and cleanup with
+`--asset-link`.
+
 ### Install from source
 
 Runtime requirements:
