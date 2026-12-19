@@ -1,30 +1,35 @@
-# Current Handoff
+# Current handoff
 
-Snapshot: 2026-12-19 UTC. Read BEHAVIOR.md, CONTEXT.md and this file,
-then check Git. Historical approvals do not authorize new publication.
+Snapshot: 2026-12-19 UTC. Read [BEHAVIOR.md](BEHAVIOR.md) and
+[CONTEXT.md](CONTEXT.md) alongside this file. Check the current branch,
+revision and working tree before starting a new task.
 
-# Scope and repository
+# Integration and scope
 
-The user requested a fix for the README example after Cloud setup and
-designated .ai4x as project memory. The user authorized a commit and push
-of the PNG repair and this handoff. Branch fix/sample-diagram-png starts
-at 697a204, which matched both origin/trunk and live trunk before commit.
-The checkout was clean before the repair.
+[PR #13](https://github.com/normenmueller/md2pdf/pull/13) was squash-merged
+into trunk at f0eb4e3de9e6829ca542601a3cd76038700f1f75. GitHub confirmed
+the merge. Local origin/trunk and live trunk matched that commit. Its tree
+matched the tested fix/sample-diagram-png tip 92a82e4 exactly.
 
-# Result and verification
+The user requested a post-merge memory update, commit and push. Branch
+chore/pr-13-handoff started from the clean merge revision. Only this
+session's .ai4x/STATE.md changed. Prior approvals do not extend to new
+merges, branch deletion or releases.
 
-- Repaired the IDAT CRC in doc/exp/assets/sample-diagram.png. Only bytes
-  53-56 changed. The 1x1 white pixel and compressed stream are unchanged.
-  All three PNG chunk CRCs passed. No CLI or template changes were needed.
-- make verify passed. The documented ./src/app/md2pdf.sh -- doc/exp/main.md
-  produced 25 pages. pdfimages listed eight image placements. The Markdown
-  alt text is not a visible caption, so searching extracted text for it
-  did not verify embedding. The generated main.pdf is ignored.
-- Cloud setup previously passed make verify-pdf for all six templates.
-  It was not repeated for this asset-only fix. The running environment
-  matched the latest published Cloud version at inspection.
+# Verification
 
-# Next action
+- The fix corrected the IDAT CRC in doc/exp/assets/sample-diagram.png.
+  Only bytes 53-56 changed. The single white pixel was preserved and
+  all three PNG chunk CRCs passed.
+- Before the merge, make verify passed and the README command
+  ./src/app/md2pdf.sh -- doc/exp/main.md produced 25 pages.
+  pdfimages confirmed eight image placements.
+- The md2pdf Cloud instance matched the latest published environment
+  version at handoff. During setup, make verify-pdf passed for all six
+  templates. Runtime tests were not repeated for this memory-only update.
 
-Review the fix branch before integration. No open setup blocker.
-Keep issue #7 and downstream acceptance outside this task.
+# Next task
+
+The PNG repair is integrated. No setup blocker or product decision remains.
+Start from the current trunk for new work and follow the user's next request.
+Issue #7 and downstream acceptance remain outside this task.
