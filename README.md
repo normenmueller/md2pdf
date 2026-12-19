@@ -4,6 +4,28 @@
 
 ## Install
 
+### TeX for Homebrew installations
+
+The md2pdf Homebrew formula uses an existing TeX distribution on macOS.
+When several are installed, the first `pdflatex` on `PATH` wins. If none is
+on `PATH`, md2pdf checks `/Library/TeX/texbin` and then Homebrew's
+`opt/texlive/bin` under the active Homebrew prefix.
+
+| Environment | What the formula does |
+| --- | --- |
+| macOS with MacTeX | Uses the existing installation. |
+| macOS with MacTeX No GUI | Uses the existing installation. |
+| macOS with BasicTeX | Uses BasicTeX if the selected template's packages and fonts are installed. |
+| macOS with Homebrew TeX Live | Uses the existing Homebrew installation. |
+| macOS without TeX | Shows installation instructions. Install a distribution such as `brew install --cask mactex-no-gui` before rendering. |
+| Linux | Installs TeX Live through Homebrew as a dependency. |
+
+To check that your TeX installation can render the default template, run
+`md2pdf -- note.md` on a Markdown file. If BasicTeX reports a missing
+LaTeX package, install it with TeX Live Manager and try again.
+
+### Install from source
+
 Runtime requirements:
 
 - Pandoc with Lua support
